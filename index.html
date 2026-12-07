@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lee — Creative Director & UX/UI Strategist</title>
+<meta name="description" content="Lee is a Creative Director and UX/UI strategist based in Ho Chi Minh City, working across product design, branding, and AI-driven creative work.">
+<link rel="canonical" href="https://jaclee.com/">
+
+<!-- favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#15171b">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaclee.com/">
+<meta property="og:title" content="Lee — Creative Director & UX/UI Strategist">
+<meta property="og:description" content="Portfolio spanning UX/UI, branding, AI image and music, and personal creative work — based in Ho Chi Minh City.">
+<meta property="og:image" content="https://jaclee.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lee — Creative Director & UX/UI Strategist">
+<meta name="twitter:description" content="Portfolio spanning UX/UI, branding, AI image and music, and personal creative work — based in Ho Chi Minh City.">
+<meta name="twitter:image" content="https://jaclee.com/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600&family=Playfair+Display:ital@1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark: #15171b;
+    --surface-dark: #1c1f24;
+    --line-dark: #2a2d33;
+    --text-dark: #ECEAE6;
+    --muted-dark: #8d9198;
+
+    --bg-light: #E8E9E3;
+    --surface-light: #DEE0D8;
+    --line-light: #c7c9c1;
+    --text-light: #1c1e20;
+    --muted-light: #6b6e69;
+
+    --ink: #1c1e20;
+
+    --c-designthinking: #8FD1CB;
+    --c-doodles:  #D9A8C7;
+    --c-music:    #B7A08C;
+    --c-image:    #A7B0D6;
+    --c-uxui:     #EDDD8E;
+    --c-brand:    #96D6BA;
+    --c-designinjoy: #E88E8A;
+    --c-contact: #A9CE8E;
+
+    --font-display: 'Archivo Black', sans-serif;
+    --font-title: 'Space Grotesk', sans-serif;
+    --font-accent: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --gap: clamp(6px, 1vw, 12px);
+    --radius: 14px;
+  }
+
+  html[data-theme="dark"]{ --bg: var(--bg-dark); --surface: var(--surface-dark); --line: var(--line-dark); --text: var(--text-dark); --muted: var(--muted-dark); }
+  html[data-theme="light"]{ --bg: var(--bg-light); --surface: var(--surface-light); --line: var(--line-light); --text: var(--text-light); --muted: var(--muted-light); }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; height:100%; overscroll-behavior:none; }
+  html{ height: 100vh; height: 100dvh; }
+  body{
+    background: var(--bg); color: var(--text); font-family: var(--font-body);
+    transition: background .35s ease, color .35s ease;
+    height: 100vh; height: 100dvh; overflow: hidden;
+  }
+  ::selection{ background: var(--c-uxui); color: var(--ink); }
+
+  /* ===== AMBIENT BACKGROUND — playful, joyful motion (v1: colorful drifting blobs) ===== */
+  .bg-fx{
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    animation: huecycle 24s linear infinite;
+  }
+  .bg-fx .blob{ position: absolute; border-radius: 50%; filter: blur(65px); opacity: .27; will-change: transform; }
+  .bg-fx .b1{ width: 42vw; height: 42vw; top: -12%; left: -10%; background: var(--c-uxui); animation: float1 10s ease-in-out infinite; }
+  .bg-fx .b2{ width: 36vw; height: 36vw; bottom: -16%; right: -8%; background: var(--c-brand); animation: float2 12s ease-in-out infinite; }
+  .bg-fx .b3{ width: 28vw; height: 28vw; top: 32%; left: 40%; background: var(--c-image); animation: float3 14s ease-in-out infinite; }
+  .bg-fx .b4{ width: 24vw; height: 24vw; bottom: 8%; left: 8%; background: var(--c-designinjoy); opacity: .23; animation: float4 9s ease-in-out infinite; }
+  .bg-fx .b5{ width: 20vw; height: 20vw; top: 8%; right: 18%; background: var(--c-doodles); opacity: .22; animation: float2 11s ease-in-out infinite reverse; }
+  .bg-fx .b6{ width: 18vw; height: 18vw; bottom: 30%; right: 30%; background: var(--c-contact); opacity: .21; animation: float3 13s ease-in-out infinite reverse; }
+  @keyframes float1{
+    0%,100%{ transform: translate(0,0) scale(1) rotate(0deg); }
+    33%{ transform: translate(7vw,8vh) scale(1.1) rotate(10deg); }
+    66%{ transform: translate(-5vw,6vh) scale(.93) rotate(-8deg); }
+  }
+  @keyframes float2{
+    0%,100%{ transform: translate(0,0) scale(1) rotate(0deg); }
+    33%{ transform: translate(-7vw,-6vh) scale(1.08) rotate(-9deg); }
+    66%{ transform: translate(5vw,-8vh) scale(.95) rotate(7deg); }
+  }
+  @keyframes float3{
+    0%,100%{ transform: translate(0,0) scale(1) rotate(0deg); }
+    50%{ transform: translate(6vw,-7vh) scale(1.16) rotate(13deg); }
+  }
+  @keyframes float4{
+    0%,100%{ transform: translate(0,0) scale(1) rotate(0deg); }
+    50%{ transform: translate(-6vw,7vh) scale(1.14) rotate(-12deg); }
+  }
+  @keyframes huecycle{ from{ filter: hue-rotate(0deg); } to{ filter: hue-rotate(360deg); } }
+
+  /* floating "confetti" bubbles for a joyful lift */
+  .bg-fx .particle{ position: absolute; bottom: -12%; border-radius: 50%; opacity: 0; animation: rise linear infinite; }
+  @keyframes rise{
+    0%{ transform: translate(0,0) scale(1); opacity: 0; }
+    12%{ opacity: .72; }
+    50%{ transform: translate(var(--drift, 20px), -58vh) scale(1.25); }
+    88%{ opacity: .65; }
+    100%{ transform: translate(calc(var(--drift, 20px) * 1.7), -118vh) scale(.9); opacity: 0; }
+  }
+
+  /* subtle grain texture, sits over the whole viewport very faintly */
+  .bg-grain{
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+    background-image: radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0);
+    background-size: 3px 3px;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
+    display:flex; align-items:center; gap: 4px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); backdrop-filter: blur(10px);
+  }
+  .nav .logo{ display:flex; align-items:center; padding: 6px 12px 6px 10px; }
+  .nav .logo img{ height: 15px; width: auto; display: block; }
+  .nav .logo img.for-dark{ display: none; }
+  html[data-theme="dark"] .nav .logo img.for-light{ display: none; }
+  html[data-theme="dark"] .nav .logo img.for-dark{ display: block; }
+  .nav-sep{ width:1px; height:18px; background: var(--line); margin: 0 4px; }
+  .nav button.link, .nav a.link{
+    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); background: none; border: none; text-decoration: none; cursor: pointer;
+    padding: 8px 10px; border-radius: 999px; transition: color .2s ease, background .2s ease;
+  }
+  .nav button.link:hover, .nav a.link:hover{ color: var(--text); background: var(--line); }
+  .theme-switch{
+    display:flex; align-items:center; justify-content:center; width: 34px; height: 30px; margin-left: 4px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 13px;
+  }
+
+  /* ===== BOTTOM BAR ===== */
+  .bottombar{
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 18px; font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18); backdrop-filter: blur(10px); white-space: nowrap;
+  }
+  .bottombar a{ color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .bottombar a:hover{ color: var(--text); }
+  .bottombar .dot{ margin: 0 8px; opacity:.5; }
+
+  /* ===== STAGE / GRID (fixed viewport, no scroll — blocks resize to fit) ===== */
+  .stage{
+    position: relative; z-index: 2;
+    height: 100vh; height: 100dvh;
+    padding: 96px 14px 84px; max-width: 1400px; margin: 0 auto;
+    display: flex;
+  }
+  .grid{ display: grid; gap: var(--gap); width: 100%; height: 100%; }
+
+  .block{
+    position: relative; border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    color: var(--ink); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    padding: 14px 16px; opacity: 0; transform: scale(.94); min-width: 0; min-height: 0;
+    animation: settle .55s cubic-bezier(.2,.8,.2,1) forwards;
+    transition: transform .3s ease, filter .3s ease;
+    --tex-c: rgba(0,0,0,.026);
+  }
+  .block:hover{ transform: translateY(-3px) scale(1.012); filter: brightness(1.04); }
+  .block:active{ transform: translateY(-1px) scale(.995); }
+  .block:focus-visible{ outline: 3px solid var(--ink); outline-offset: -3px; }
+  @keyframes settle{ to{ opacity: 1; transform: scale(1); } }
+
+  .modal-cta-wrap{ padding: 0 0 2px; }
+  .modal-cta{
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--text); background: var(--bg); border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 999px; text-decoration: none; margin: 0 0 16px;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .modal-cta:hover{ background: var(--line); transform: translateY(-1px); }
+
+  .block .icon{
+    position: absolute; top: 12px; right: 12px;
+    width: clamp(26px, 3.2vw, 42px); height: clamp(26px, 3.2vw, 42px);
+    color: var(--ink); opacity: .8;
+  }
+  .block .icon svg{ width: 100%; height: 100%; display:block; }
+
+  .block h3{
+    position: relative; font-family: var(--font-title); text-transform: none;
+    font-weight: 600; letter-spacing: -.005em;
+    font-size: clamp(13px, 1.5vw, 19px); margin: 0 0 4px; line-height: 1.15;
+  }
+  .block p{ position: relative; font-family: var(--font-body); font-size: clamp(10.5px, 1vw, 12px); line-height: 1.4; margin: 0; max-width: 32ch; opacity: .8; text-align: left; }
+
+  /* ===== TEXTURE VARIETY — one distinct, very light micro-pattern per card ===== */
+  .tex-dots   { background-image: radial-gradient(circle at 1px 1px, var(--tex-c) 1px, transparent 0); background-size: 6px 6px; }
+  .tex-dots-lg{ background-image: radial-gradient(circle at 1px 1px, var(--tex-c) 1.3px, transparent 0); background-size: 12px 12px; }
+  .tex-grid   { background-image: linear-gradient(var(--tex-c) 1px, transparent 1px), linear-gradient(90deg, var(--tex-c) 1px, transparent 1px); background-size: 11px 11px; }
+  .tex-diagonal{ background-image: repeating-linear-gradient(45deg, var(--tex-c) 0 1px, transparent 1px 8px); }
+  .tex-diagonal-rev{ background-image: repeating-linear-gradient(-45deg, var(--tex-c) 0 1px, transparent 1px 8px); }
+  .tex-vertical{ background-image: repeating-linear-gradient(90deg, var(--tex-c) 0 1.4px, transparent 1.4px 8px); }
+  .tex-horizontal{ background-image: repeating-linear-gradient(0deg, var(--tex-c) 0 1.4px, transparent 1.4px 9px); }
+  .tex-checker{ background-image: conic-gradient(var(--tex-c) 90deg, transparent 90deg 180deg, var(--tex-c) 180deg 270deg, transparent 270deg 360deg); background-size: 13px 13px; }
+
+  .b-designthinking{ background-color: var(--c-designthinking); grid-area: designthinking; }
+  .b-doodles       { background-color: var(--c-doodles);        grid-area: doodles; }
+  .b-music         { background-color: var(--c-music);          grid-area: music; }
+  .b-image         { background-color: var(--c-image);          grid-area: image; }
+  .b-uxui          { background-color: var(--c-uxui);           grid-area: uxui; }
+  .b-brand         { background-color: var(--c-brand);          grid-area: brand; }
+  .b-designinjoy   { background-color: var(--c-designinjoy);    grid-area: designinjoy; }
+  .b-contact       { background-color: var(--c-contact);        grid-area: contact; }
+
+  .block:nth-child(1){ animation-delay: .02s; } .block:nth-child(2){ animation-delay: .06s; }
+  .block:nth-child(3){ animation-delay: .10s; } .block:nth-child(4){ animation-delay: .14s; }
+  .block:nth-child(5){ animation-delay: .18s; } .block:nth-child(6){ animation-delay: .22s; }
+  .block:nth-child(7){ animation-delay: .26s; } .block:nth-child(8){ animation-delay: .30s; }
+
+  /* ===== MODAL (background fixed, only modal card scrolls) ===== */
+  .overlay{
+    position: fixed; inset: 0; background: rgba(10,10,10,.55); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .overlay.open{ opacity: 1; pointer-events: all; }
+
+  .modal{
+    width: 100%; max-width: 560px; max-height: 84vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background-color: var(--surface);
+    --tex-c: rgba(0,0,0,.024);
+    border: 1px solid var(--line); border-radius: 18px; padding: 0 0 30px;
+    transform: translateY(14px) scale(.98); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+    overscroll-behavior: contain;
+  }
+  html[data-theme="dark"] .modal{ --tex-c: rgba(255,255,255,.03); }
+  .overlay.open .modal{ transform: translateY(0) scale(1); }
+
+  .modal-media{
+    height: 230px; border-radius: 18px 18px 0 0; display:flex; align-items:center; justify-content:center;
+    --tex-c: rgba(0,0,0,.026);
+  }
+  .modal-media .modal-icon{ width: 76px; height: 76px; color: var(--ink); opacity: .85; }
+  .modal-media .modal-icon svg{ width:100%; height:100%; display:block; }
+
+  .modal-body{ padding: 22px 28px 0; }
+  .modal-body .label{ font-family: var(--font-accent); font-style: italic; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+  .modal-body h2{ font-family: var(--font-display); text-transform: uppercase; letter-spacing: -.01em; font-weight: 400; font-size: 28px; margin: 0 0 14px; }
+  .modal-body p{ font-size: 14.5px; line-height: 1.65; color: var(--text); opacity: .85; margin: 0 0 16px; }
+  .modal-inline-img{
+    height: 160px; border-radius: 12px; margin: 4px 0 18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-inline-img svg{ width: 46px; height: 46px; color: var(--ink); opacity: .8; }
+
+  .modal-close-wrap{
+    position: sticky; top: 14px; height: 0; z-index: 5;
+    display: flex; justify-content: flex-end; padding-right: 14px; pointer-events: none;
+  }
+  .modal-close{
+    pointer-events: all;
+    width: 32px; height: 32px; border-radius: 999px;
+    background: rgba(20,20,20,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 14px; cursor: pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: background .2s ease;
+  }
+  .modal-close:hover{ background: rgba(20,20,20,.55); }
+
+  @media (max-width: 900px){
+    .nav .logo img{ height: 14px; }
+    .nav button.link, .nav a.link{ font-size: 10px; padding: 8px 7px; }
+  }
+
+  @media (max-width: 560px){
+    .stage{ padding: 128px 12px 110px; }
+    .nav{ max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; padding: 8px 8px; border-radius: 20px; }
+    .nav-sep{ display:none; }
+    .modal-media{ height: 170px; }
+    .modal-body{ padding: 18px 20px 0; }
+    .block{ padding: 10px 12px; }
+    .block .icon{ width: 18px; height: 18px; top: 9px; right: 9px; opacity: .7; }
+    .block h3{ font-size: 12.5px; margin-bottom: 2px; }
+    .block p{ font-size: 10px; line-height: 1.3; -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+
+  @media (max-height: 560px){
+    .stage{ padding-top: 84px; padding-bottom: 70px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-fx">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    <span class="blob b5"></span><span class="blob b6"></span>
+    <span class="particle" style="left:4%;  width:11px; height:11px; background:var(--c-uxui);       --drift:26px; animation-duration:8s;  animation-delay:-2s;"></span>
+    <span class="particle" style="left:11%; width:8px;  height:8px;  background:var(--c-designinjoy); --drift:-18px; animation-duration:10s; animation-delay:-6s;"></span>
+    <span class="particle" style="left:19%; width:14px; height:14px; background:var(--c-brand);       --drift:20px; animation-duration:11s; animation-delay:-3s;"></span>
+    <span class="particle" style="left:27%; width:9px;  height:9px;  background:var(--c-image);       --drift:-24px; animation-duration:9s;  animation-delay:-8s;"></span>
+    <span class="particle" style="left:35%; width:12px; height:12px; background:var(--c-doodles);     --drift:16px; animation-duration:12s; animation-delay:-4s;"></span>
+    <span class="particle" style="left:43%; width:7px;  height:7px;  background:var(--c-contact);     --drift:-15px; animation-duration:9s;  animation-delay:-9s;"></span>
+    <span class="particle" style="left:51%; width:10px; height:10px; background:var(--c-uxui);        --drift:-20px; animation-duration:8s;  animation-delay:-5s;"></span>
+    <span class="particle" style="left:59%; width:13px; height:13px; background:var(--c-contact);     --drift:22px; animation-duration:13s; animation-delay:-1s;"></span>
+    <span class="particle" style="left:67%; width:8px;  height:8px;  background:var(--c-music);       --drift:-14px; animation-duration:10s; animation-delay:-7s;"></span>
+    <span class="particle" style="left:75%; width:11px; height:11px; background:var(--c-designinjoy); --drift:18px; animation-duration:11s; animation-delay:-3s;"></span>
+    <span class="particle" style="left:82%; width:9px;  height:9px;  background:var(--c-brand);       --drift:-16px; animation-duration:9s;  animation-delay:-10s;"></span>
+    <span class="particle" style="left:89%; width:12px; height:12px; background:var(--c-doodles);     --drift:24px; animation-duration:12s; animation-delay:-2s;"></span>
+    <span class="particle" style="left:95%; width:7px;  height:7px;  background:var(--c-image);       --drift:-18px; animation-duration:8s;  animation-delay:-6s;"></span>
+  </div>
+  <div class="bg-grain"></div>
+
+  <nav class="nav">
+    <span class="logo">
+      <img class="for-light" src="jl-logo-dark.png" alt="jaclee">
+      <img class="for-dark" src="jl-logo-white.png" alt="jaclee">
+    </span>
+    <div class="nav-sep"></div>
+    <button class="link" onclick="openInfo('about')">About</button>
+    <button class="link" onclick="openBlock('contact')">Contact</button>
+    <div class="nav-sep"></div>
+    <a class="link" href="https://www.linkedin.com/in/jaclee13/" target="_blank" rel="noopener">In</a>
+    <a class="link" href="https://www.behance.net/jacleecreative" target="_blank" rel="noopener">Be</a>
+    <a class="link" href="https://giphy.com/colorandpen" target="_blank" rel="noopener">Gi</a>
+    <button class="theme-switch" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span id="themeIcon">☾</span>
+    </button>
+  </nav>
+
+  <main class="stage">
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="bottombar">
+    © <span id="year"></span> jaclee.com <span class="dot">·</span> <a href="mailto:lee@jaclee.com">lee@jaclee.com</a>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <div class="modal-close-wrap"><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-media" id="modalMedia"><span class="modal-icon" id="modalIcon"></span></div>
+      <div class="modal-body">
+        <div id="modalCta"></div>
+        <div class="label" id="modalLabel"></div>
+        <h2 id="modalTitle"></h2>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const ICONS = {
+  designthinking: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="12.5" height="12.5" rx="4" fill="currentColor"/><circle cx="17" cy="17" r="6" fill="currentColor" opacity=".72"/></svg>`,
+  doodles: `<svg viewBox="0 0 24 24"><path d="M12 2c4.2 5.2 7.5 9.3 7.5 13A7.5 7.5 0 1 1 4.5 15c0-3.7 3.3-7.8 7.5-13z" fill="currentColor"/></svg>`,
+  music: `<svg viewBox="0 0 24 24"><path d="M15 2.5v10.9a4.3 4.3 0 1 0 2 3.6V7.5h4V2.5z" fill="currentColor"/></svg>`,
+  image: `<svg viewBox="0 0 24 24"><path d="M12 2c.7 4.3 2.3 6.9 6.3 8.2-4 1.3-5.6 3.9-6.3 8.2-.7-4.3-2.3-6.9-6.3-8.2 4-1.3 5.6-3.9 6.3-8.2z" fill="currentColor"/></svg>`,
+  uxui: `<svg viewBox="0 0 24 24"><path d="M4.5 2.2 19.5 9.6l-6.7 1.8L15.6 19l-2.9 1.1-3-6.9-4.4 4.8z" fill="currentColor"/></svg>`,
+  brand: `<svg viewBox="0 0 24 24"><path d="M2.5 2.5h9L21 12l-9 9-9.5-9.5z" fill="currentColor"/><circle cx="7.6" cy="7.6" r="2.1" fill="var(--surface)"/></svg>`,
+  designinjoy: `<svg viewBox="0 0 24 24"><path d="M9.5 1.5c.8 3.2 1.9 4.3 5.1 5.1-3.2.8-4.3 1.9-5.1 5.1-.8-3.2-1.9-4.3-5.1-5.1 3.2-.8 4.3-1.9 5.1-5.1z" fill="currentColor"/><path d="M17.5 12c.5 2 1.2 2.7 3.2 3.2-2 .5-2.7 1.2-3.2 3.2-.5-2-1.2-2.7-3.2-3.2 2-.5 2.7-1.2 3.2-3.2z" fill="currentColor" opacity=".65"/></svg>`,
+  about: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="8.3" cy="10.2" r="1.7" fill="var(--surface)"/><circle cx="15.7" cy="10.2" r="1.7" fill="var(--surface)"/><path d="M7.3 14.6c1.6 2.4 7.8 2.4 9.4 0" stroke="var(--surface)" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>`,
+  contact: `<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor" opacity=".85"/><path d="M2.4 6.2 12 13 21.6 6.2" stroke="var(--surface)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+const DATA = {
+  uxui: { color: '#EDDD8E', label: 'UX / UI', title: 'UX / UI',
+    card: 'Interfaces designed to disappear, so the product speaks.',
+    popup: 'Flows and screens built around clarity first, decoration second.' },
+  designthinking: { color: '#8FD1CB', label: 'Philosophy', title: 'Design, Considered',
+    card: 'Design as thinking, not decorating — clarity earns the space it takes.',
+    popup: "Design starts with a question, not a mood board. Every decision — layout, color, motion — has to earn its place by making the idea clearer, never louder. If it doesn't help someone understand faster, it doesn't ship. That's the whole philosophy, really: less performance, more intention." },
+  brand: { color: '#96D6BA', label: 'Branding', title: 'Branding',
+    card: 'Marks and systems built to survive contact with reality.',
+    popup: 'Identity work — logotype, color, voice — made to hold up off the deck.' },
+  designinjoy: { color: '#E88E8A', label: 'Design in Joy', title: 'Design in Joy',
+    card: 'Another creative space, another spirit — the fun type.',
+    popup: "A separate playground away from client work — looser rules, brighter colors, and ideas that exist purely because they're fun to make.",
+    cta: { href: 'https://designinjoy.com', modalLabel: 'Visit designinjoy.com ↗' } },
+  image: { color: '#A7B0D6', label: 'AI Image Gen', title: 'AI Image Gen',
+    card: 'Prompted worlds, rendered one iteration at a time.',
+    popup: 'Isometric scenes and clay renders, refined through iteration, not luck.' },
+  music: { color: '#B7A08C', label: 'AI Music', title: 'AI Music',
+    card: 'Original lyrics, AI-assisted production, made to be heard.',
+    popup: 'Self-written songs, produced and arranged until they stop sounding generated.' },
+  doodles: { color: '#D9A8C7', label: 'Doodle', title: 'Doodle',
+    card: 'Loose daily sketches, unfiltered and a little feral.',
+    popup: 'Fast, unedited marks — the ideas that never made it to a brief.' },
+  contact: { color: '#A9CE8E', label: 'Contact', title: "Let's Talk",
+    card: 'Open to new collaborations.',
+    popup: 'lee@jaclee.com — open to product, brand, and AI creative strategy work. More on LinkedIn, Behance, and Giphy via the icons above.' },
+  about: { color: '#A9CE8E', label: 'About', title: 'Lee',
+    popup: 'Creative Director & co-founder of inJoy, based in Ho Chi Minh City.' }
+};
+
+const ORDER = ['uxui','designthinking','brand','designinjoy','image','music','doodles','contact'];
+
+/* one distinct, very light texture per card */
+const TEXTURE = {
+  uxui: 'tex-dots',
+  designthinking: 'tex-grid',
+  brand: 'tex-diagonal',
+  designinjoy: 'tex-checker',
+  image: 'tex-dots-lg',
+  music: 'tex-vertical',
+  doodles: 'tex-diagonal-rev',
+  contact: 'tex-horizontal'
+};
+
+const grid = document.getElementById('grid');
+ORDER.forEach(key => {
+  const d = DATA[key];
+  const el = document.createElement('div');
+  el.className = `block b-${key} ${TEXTURE[key]}`;
+  el.tabIndex = 0;
+  el.setAttribute('role','button');
+  el.setAttribute('aria-label', d.title);
+  el.innerHTML = `
+    <span class="icon">${ICONS[key]}</span>
+    <h3>${d.title}</h3>
+    <p>${d.card}</p>
+  `;
+  el.addEventListener('click', () => openBlock(key));
+  el.addEventListener('keydown', e => { if(e.key === 'Enter') openBlock(key); });
+  grid.appendChild(el);
+});
+
+/* ---- Bento layout engine: fr-based, always fills the viewport exactly, no scroll ----
+   Relative "weight" per block controls its share of the grid: uxui is the heaviest
+   (biggest block), contact the lightest (smallest block). The same weights are reused
+   across desktop / tablet / mobile column groupings, so relative sizing stays consistent. */
+const WEIGHT = {
+  uxui: 2.3, designthinking: 1.25, brand: 1.25, designinjoy: 1.05,
+  image: 1.05, music: 1.0, doodles: 0.85, contact: 0.6
+};
+
+function jitter(w){ return w * (0.88 + Math.random() * 0.24); }
+
+function splitRows(keys, totalRows, minSpan){
+  const weights = keys.map(k => jitter(WEIGHT[k]));
+  const sum = weights.reduce((a,b) => a+b, 0);
+  const rows = weights.map(w => Math.max(minSpan, Math.round(w / sum * totalRows)));
+  let diff = totalRows - rows.reduce((a,b) => a+b, 0);
+  let guard = 0;
+  while(diff !== 0 && guard < 500){
+    const i = guard % rows.length;
+    if(diff > 0){ rows[i]++; diff--; }
+    else if(rows[i] > minSpan){ rows[i]--; diff++; }
+    guard++;
+  }
+  return rows;
+}
+
+function buildBento(colGroups, totalRows, minSpan){
+  const colRowSpans = colGroups.map(keys => splitRows(keys, totalRows, minSpan));
+  const colWeights = colGroups.map(keys => keys.reduce((s,k) => s + jitter(WEIGHT[k]) * 0.001 + WEIGHT[k], 0));
+  const gridTemplateColumns = colWeights.map(w => `${w.toFixed(2)}fr`).join(' ');
+  const areaRows = [];
+  for(let r = 0; r < totalRows; r++){
+    const rowCells = colGroups.map((keys, ci) => {
+      let acc = 0, chosen = keys[keys.length - 1];
+      for(let k = 0; k < keys.length; k++){
+        acc += colRowSpans[ci][k];
+        if(r < acc){ chosen = keys[k]; break; }
+      }
+      return chosen;
+    });
+    areaRows.push(`"${rowCells.join(' ')}"`);
+  }
+  return {
+    cols: gridTemplateColumns,
+    rows: `repeat(${totalRows}, 1fr)`,
+    areas: areaRows.join(' ')
+  };
+}
+
+function applyBento(layout){
+  grid.style.gridTemplateColumns = layout.cols;
+  grid.style.gridTemplateRows = layout.rows;
+  grid.style.gridTemplateAreas = layout.areas;
+}
+
+function breakpoint(){
+  const w = window.innerWidth;
+  return w > 900 ? 'desktop' : 'compact';
+}
+
+function buildLayoutFor(bp){
+  if(bp === 'desktop'){
+    return buildBento([
+      ['uxui','designthinking'],
+      ['brand','designinjoy'],
+      ['image','music'],
+      ['doodles','contact']
+    ], 16, 3);
+  }
+  /* tablet + mobile: same 2-column bento — fixed viewport, no scroll,
+     still weighted so uxui reads biggest and contact smallest */
+  return buildBento([
+    ['uxui','designthinking','brand','designinjoy'],
+    ['image','music','doodles','contact']
+  ], 28, 5);
+}
+
+let currentBp = null;
+function applyLayout(force){
+  const bp = breakpoint();
+  if(bp === currentBp && !force) return;
+  currentBp = bp;
+  applyBento(buildLayoutFor(bp));
+}
+applyLayout(true);
+window.addEventListener('resize', () => applyLayout(false));
+
+/* ---- modal ---- */
+const overlay = document.getElementById('overlay');
+const modal = document.getElementById('modal');
+const modalMedia = document.getElementById('modalMedia');
+const modalIcon = document.getElementById('modalIcon');
+const modalLabel = document.getElementById('modalLabel');
+const modalTitle = document.getElementById('modalTitle');
+const modalContent = document.getElementById('modalContent');
+const modalCta = document.getElementById('modalCta');
+
+function renderCta(d){
+  modalCta.innerHTML = d.cta
+    ? `<div class="modal-cta-wrap"><a class="modal-cta" href="${d.cta.href}" target="_blank" rel="noopener">${d.cta.modalLabel}</a></div>`
+    : '';
+}
+
+function renderContent(d, iconKey){
+  modalContent.innerHTML = '';
+  if(d.article){
+    d.article.forEach(block => {
+      if(block.type === 'p'){
+        const p = document.createElement('p');
+        p.textContent = block.text;
+        modalContent.appendChild(p);
+      } else if(block.type === 'img'){
+        const div = document.createElement('div');
+        div.className = 'modal-inline-img';
+        div.style.background = d.color;
+        div.innerHTML = ICONS[iconKey];
+        modalContent.appendChild(div);
+      }
+    });
+  } else {
+    const p = document.createElement('p');
+    p.textContent = d.popup;
+    modalContent.appendChild(p);
+  }
+}
+
+const ALL_TEX = Object.values(TEXTURE);
+function setModalTexture(key){
+  const tex = TEXTURE[key] || 'tex-dots';
+  modal.classList.remove(...ALL_TEX);
+  modalMedia.classList.remove(...ALL_TEX);
+  modal.classList.add(tex);
+  modalMedia.classList.add(tex);
+}
+
+function openBlock(key){
+  const d = DATA[key];
+  modalMedia.style.background = d.color;
+  modalIcon.innerHTML = ICONS[key];
+  modalLabel.textContent = d.label;
+  modalTitle.textContent = d.title;
+  setModalTexture(key);
+  renderCta(d);
+  renderContent(d, key);
+  modal.scrollTop = 0;
+  overlay.classList.add('open');
+}
+
+function openInfo(kind){
+  const d = DATA[kind];
+  modalMedia.style.background = d.color;
+  modalIcon.innerHTML = ICONS[kind];
+  modalLabel.textContent = d.label;
+  modalTitle.textContent = d.title;
+  setModalTexture(kind === 'about' ? 'contact' : kind);
+  renderCta(d);
+  renderContent(d, kind);
+  modal.scrollTop = 0;
+  overlay.classList.add('open');
+}
+
+function closeModal(){ overlay.classList.remove('open'); }
+overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+function toggleTheme(){
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeIcon').textContent = next === 'dark' ? '☾' : '☀';
+}
+</script>
+</body>
+</html>
