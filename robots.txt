@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://jaclee.com/sitemap.xml
